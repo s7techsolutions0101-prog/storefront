@@ -1,0 +1,49 @@
+# Every secret comes from an environment variable. See .env.example and README.md.
+server:
+  port: ${SERVER_PORT:8081}
+
+spring:
+  application:
+    name: s7-dairy-backend
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:s7_dairy}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      # "update" creates and alters tables from the entities. Switch to "validate" plus a
+      # migration tool such as Flyway before running in production.
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+app:
+  jwt:
+    # At least 32 characters. Never commit a real value.
+    secret: ${JWT_SECRET}
+    access-token-minutes: ${JWT_ACCESS_MINUTES:30}
+    refresh-token-days: ${JWT_REFRESH_DAYS:7}
+  # The React app's address: used for CORS and for the redirect after Google sign-in.
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+  # Extra site addresses allowed to call the API from a browser, comma-separated.
+  allowed-origins: ${ALLOWED_ORIGINS:}
+  # Product photos are stored in AWS S3 (S3FileStorageService). The AWS SDK finds the credentials
+  # itself: AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY, or the IAM role of the EC2 instance.
+  aws:
+    region: ${AWS_REGION:ap-south-1}
+    s3-bucket: ${AWS_S3_BUCKET:}
+    s3-prefix: ${AWS_S3_PREFIX:products}
+  # ALTERNATIVE (local folder instead of S3): only used by LocalFileStorageService, see README.
+  upload-dir: ${UPLOAD_DIR:uploads}
+  seed:
+    # Optional sample accounts created on first start when both values are set.
+    admin-email: ${SEED_ADMIN_EMAIL:}
+    admin-password: ${SEED_ADMIN_PASSWORD:}
+    customer-email: ${SEED_CUSTOMER_EMAIL:}
+    customer-password: ${SEED_CUSTOMER_PASSWORD:}
