@@ -13,8 +13,8 @@
   <groupId>com.dairyfarm</groupId>
   <artifactId>dairy-farm-backend</artifactId>
   <version>1.0.0</version>
-  <name>S7 Dairy Backend</name>
-  <description>REST API for the S7 Dairy website (Spring Boot, Spring Security, JPA, MySQL)</description>
+  <name>Venkateswara Dairy Products Backend</name>
+  <description>REST API for the Venkateswara Dairy Products website (Spring Boot, Spring Security, JPA, MySQL)</description>
 
   <properties>
     <java.version>17</java.version>

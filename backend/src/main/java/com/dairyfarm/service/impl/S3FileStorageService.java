@@ -28,7 +28,7 @@ import software.amazon.awssdk.services.s3.model.PutObjectRequest;
  *
  * To use a local folder instead, comment out @Service here and follow LocalFileStorageService.
  */
-@Service
+// @Service
 public class S3FileStorageService implements FileStorageService {
 
     private static final Logger log = LoggerFactory.getLogger(S3FileStorageService.class);

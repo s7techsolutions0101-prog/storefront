@@ -16,7 +16,7 @@ import org.springframework.web.multipart.MultipartFile;
  * uncomment the @Service line below and the @Configuration line in WebConfig, and comment out
  * @Service in S3FileStorageService and @RestController in S3ImageController.
  */
-// @org.springframework.stereotype.Service
+@org.springframework.stereotype.Service
 public class LocalFileStorageService implements FileStorageService {
 
     private final Path root;

@@ -9,7 +9,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
  * Switched off while photos are in S3 (S3ImageController answers /uploads/ instead).
  * Uncomment @Configuration together with @Service in LocalFileStorageService.
  */
-// @Configuration
+@org.springframework.context.annotation.Configuration
 public class WebConfig implements WebMvcConfigurer {
 
     private final AppProperties properties;

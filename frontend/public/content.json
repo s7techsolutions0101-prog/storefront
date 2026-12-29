@@ -1,6 +1,6 @@
 {
   "site": {
-    "name": "S7 Dairy",
+    "name": "Venkateswara Dairy Products",
     "tagline": "Fresh products delivered to your door",
     "description": "Shop online with home delivery.",
     "phone": "+91 00000 00000",
@@ -26,7 +26,7 @@
     ]
   },
   "auth": {
-    "googleClientId": "",
+    "googleClientId": "225274812389-auj3ba8t9ed6glp3ibencsn67hmvfnd6.apps.googleusercontent.com",
     "adminEmails": [
       "jpnarayana2905@gmail.com"
     ]

@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
  * Only names in the shape the upload generates (a UUID plus jpg, png or webp) are accepted, so
  * nothing else in the bucket can be requested. Comment out @RestController when using the local folder.
  */
-@RestController
+// @RestController
 public class S3ImageController {
 
     private final S3FileStorageService storage;
